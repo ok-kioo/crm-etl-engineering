@@ -1,38 +1,82 @@
-
 ENTITIES = {
     "accounts": {
         "entity_set": "accounts",
         "columns": [
             "accountid",
+            "accountnumber",
             "name",
-            "modifiedon"
-        ]
+            "emailaddress1",
+            "telephone1",
+            "websiteurl",
+            "address1_city",
+            "address1_stateorprovince",
+            "address1_country",
+            "revenue",
+            "numberofemployees",
+            "customersizecode",
+            "accountratingcode",
+            "accountclassificationcode",
+            "industrycode",
+            "territorycode",
+            "creditonhold",
+            "statecode",
+            "statuscode",
+            "_primarycontactid_value",
+            "modifiedon",
+        ],
     },
-
     "contacts": {
         "entity_set": "contacts",
         "columns": [
             "contactid",
             "fullname",
-            "modifiedon"
-        ]
+            "firstname",
+            "lastname",
+            "jobtitle",
+            "emailaddress1",
+            "telephone1",
+            "mobilephone",
+            "address1_city",
+            "address1_stateorprovince",
+            "address1_country",
+            "preferredcontactmethodcode",
+            "leadsourcecode",
+            "familystatuscode",
+            "gendercode",
+            "birthdate",
+            "statecode",
+            "statuscode",
+            "_parentcustomerid_value",
+            "modifiedon",
+        ],
     },
-
     "tickets": {
         "entity_set": "crd65_solicitacaodeatendimentos",
         "columns": [
+            "crd65_solicitacaodeatendimentoid",
             "crd65_numerodasolicitacao",
             "crd65_assuntodasolicitacao",
-            "modifiedon"
-        ]
+            "crd65_descricaodasolicitacao",
+            "crd65_statusdasolicitacao",
+            "crd65_datadeabertura",
+            "crd65_csat",
+            "crd65_clienterelacionado",
+            "crd65_contatorelacionado",
+            "_crd65_account_value",
+            "modifiedon",
+        ],
     },
-
     "interactions": {
         "entity_set": "crd65_interacaodeatendimentos",
         "columns": [
-            "crd65_atendimentorelacionado",
+            "crd65_interacaodeatendimentoid",
+            "crd65_tipodeinteracao",
+            "crd65_datadainteracao",
             "crd65_descricaodainteracao",
-            "modifiedon"
-        ]
-    }
+            "crd65_responsavelpelainteracao",
+            "crd65_atendimentorelacionado",
+            "_crd65_solicitacaodeatendimento_value",
+            "modifiedon",
+        ],
+    },
 }

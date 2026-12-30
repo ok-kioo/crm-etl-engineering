@@ -27,7 +27,7 @@ from src.services.datalake.incremental_upload_service import (
     upload_incremental_changes,
 )
 
-from src.infra.checkpoint_repository import (
+from src.infra.repository.checkpoint_repository import (
     get_delta_link,
     save_delta_link,
 )
