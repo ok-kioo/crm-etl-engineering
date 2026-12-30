@@ -1,5 +1,4 @@
-
-import requests
+import aiohttp
 
 from infra.clients.dataverse_client import (
     DATAVERSE_URL,
@@ -7,7 +6,8 @@ from infra.clients.dataverse_client import (
 )
 
 
-def get_records(
+async def get_record_batches(
+    session,
     entity_set,
     columns=None,
     filters=None,
@@ -17,6 +17,7 @@ def get_records(
     Fetches records from any Dataverse table.
 
     Args:
+        session: An aiohttp ClientSession instance.
         entity_set: Dataverse entity set name.
         columns: List of columns to retrieve.
         filters: Optional OData filter expression.
@@ -25,12 +26,14 @@ def get_records(
     Returns:
         List of records.
     """
-
+    
     headers = get_access_token_headers()
 
     headers["Prefer"] = f"odata.maxpagesize={page_size}"
 
-    url = f"{DATAVERSE_URL}/api/data/v9.2/{entity_set}"
+    base_url = (
+        f"{DATAVERSE_URL}/api/data/v9.2/{entity_set}"
+    )
 
     params = {}
 
@@ -40,31 +43,31 @@ def get_records(
     if filters:
         params["$filter"] = filters
 
-    records = []
+    next_url = base_url
 
-    while url:
+    while next_url:
+        async with session.get(
+            next_url,
+            params=params,
+            headers=headers
+        ) as response:
 
-        response = requests.get(
-            url,
-            headers=headers,
-            params=params if params else None,
-            timeout=60
-        )
+            if response.status >= 400:
+                error_body = await response.text()
 
-        if not response.ok:
-            raise Exception(
-                f"Error fetching {entity_set}: "
-                f"{response.status_code} - {response.text}"
-            )
+                raise RuntimeError(
+                    f"Error fetching {entity_set}: "
+                    f"{response.status} - {error_body}"
+                )
 
-        result = response.json()
+            data = await response.json()
 
-        records.extend(result.get("value", []))
+        records = data.get("value", [])
 
-        # Dataverse provides the complete URL for the next page.
-        url = result.get("@odata.nextLink")
+        if records:
+            yield records
 
-        # nextLink already contains the query parameters.
+        next_url = data.get("@odata.nextLink")
+
+        # Reset params for subsequent requests to avoid duplicating query parameters
         params = None
-
-    return records

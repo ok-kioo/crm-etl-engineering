@@ -13,7 +13,10 @@ DATAVERSE_URL = os.getenv("DATAVERSE_URL", "").rstrip("/")
 
 
 def get_access_token_headers():
-    """Obtains authentication headers for Dataverse API."""
+    """Obtains authentication headers for Dataverse API.
+    
+    Returns:
+        dict: Headers containing the access token for Dataverse API."""
 
     required = {
         "ENTRA_ID_TENANT_ID": TENANT_ID,
